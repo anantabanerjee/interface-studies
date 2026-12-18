@@ -56,7 +56,7 @@ void main(){
  p=(p-.5)*mix(perspective,1.,rows)+.5;
  float fringe=smoothstep(.28,.47,abs(p.y-.5));
  float moving=sin(page*3.14159);
- float fade=mix(1.,.18+.82*fringe,moving*moving);
+ float fade=mix(1.,.05+.10*fringe,moving*moving);
  fade*=1.-.88*scroll*smoothstep(.37,.46,abs(p.y-.5));
  gl_Position=vec4(p*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
  float shine=smoothstep(.48,1.,sin(16.*x+theta*2.+.5*time));
@@ -144,7 +144,12 @@ function draw(now){
   gl.uniform1f(uniforms.thread,0);
   gl.drawArrays(gl.POINTS,0,innerWidth<720?42000:count);
   num.textContent='0'+(Math.round(page)+1)+'  /  03';
-  document.body.classList.add('loaded');dirty=false;last=page
+  document.body.classList.add('loaded');
+  if(page!==last){
+   const exit=Math.max(0,Math.min(1,1.25-page*3.6));
+   document.querySelectorAll('.drift,.headline').forEach(el=>el.style.opacity=exit);
+  }
+  dirty=false;last=page
  }
  if(!stopped)schedule()
 }

@@ -38,3 +38,7 @@ footer{bottom:5vh}#pause[hidden]{display:none}
 @media(max-width:760px){footer{bottom:4vh;max-width:68%;padding:0}}
 @media(max-height:680px){footer{bottom:24px}.sheet h2,#message{font-size:clamp(42px,8vh,60px)}.sheet p{font-size:15px}}
 @media(prefers-reduced-motion:no-preference){#result:target dd{animation:fill .5s .2s both}@keyframes fill{from{opacity:0;transform:translateY(10px)}}}
+header{background:linear-gradient(to bottom,var(--paper) 0%,#faf9f2f5 66%,#faf9f200 100%);padding-bottom:5vh}
+.down{padding:6px 12px;bottom:calc(4vh - 6px);border-radius:25px;background:#faf9f2e6}
+@media(max-width:760px){header{padding-bottom:4vh}}
+@media(max-height:620px){header{padding-bottom:12px}}
