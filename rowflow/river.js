@@ -51,7 +51,7 @@ void main(){
  vec2 delta=(p-mouse)*vec2(dims.x/dims.y,1.);
  float d=length(delta);
  vec2 dir=delta/max(.0001,d);
- p+=dir*vec2(dims.y/dims.x,1.)*(.066+.017*sin(52.*d-time*4.))*exp(-d*d*31.);
+ p+=dir*vec2(dims.y/dims.x,1.)*(.026+.006*sin(70.*d-time*4.))*exp(-d*d*78.);
  float perspective=1./(1.-z*.035);
  p=(p-.5)*mix(perspective,1.,rows)+.5;
  float fringe=smoothstep(.28,.47,abs(p.y-.5));
@@ -118,7 +118,7 @@ gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
 const attr=gl.getAttribLocation(program,'seeds');gl.enableVertexAttribArray(attr);
 gl.vertexAttribPointer(attr,4,gl.FLOAT,false,0,0);
 gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-gl.clearColor(250/255,249/255,242/255,1);
+gl.clearColor(1,1,1,1);
 function resize(){
  const scale=Math.min(devicePixelRatio,2,2400/innerWidth);
  canvas.width=innerWidth*scale;canvas.height=innerHeight*scale;
@@ -127,6 +127,27 @@ function resize(){
  dirty=true;schedule()
 }
 const demo=document.getElementById('demo'), result=document.getElementById('result');
+// Match the WebGL centerline. Keep enough distance for the longest phrase.
+const bubbles=[...document.querySelectorAll('#current span')];
+function messages(){
+ const w=innerWidth,h=document.querySelector('.opening').offsetHeight;
+ const pitch=Math.max(w*.214,w<640?169:216);
+ const mobile=Math.min(1,Math.max(0,(900-w)/260));
+ const bump=.21*Math.sin(time*.39);
+ const line=x=>{
+  const y=.59+.159*Math.sin(6.35*x-1.73+bump)+.028*Math.sin(10*x+1.3+time*.28);
+  return y*(1-mobile)+(.671+(y-.6)*.66)*mobile;
+ };
+ bubbles.forEach((el,i)=>{
+  const left=((time*pitch*.235+i*pitch+pitch*1.6)%(pitch*bubbles.length))-pitch*1.1;
+  const x=left/w;
+  const y=line(x)+.024*Math.sin(1.2*time+i*2.25);
+  const slope=(line(x+.01)-line(x-.01))*h/w*50;
+  const delta=(x-mouse[0])*w/h;
+  const dy=y-mouse[1], influence=12*Math.exp(-60*(delta*delta+dy*dy));
+  el.style.transform='translate3d('+left+'px,'+(y*h-influence)+'px,0) translate(-50%,-50%) rotate('+Math.atan(slope)*.28+'rad)';
+ });
+}
 function draw(now){
  raf=0;
  const page=Math.max(0,Math.min(2,scrollY<demo.offsetTop?scrollY/demo.offsetTop:1+(scrollY-demo.offsetTop)/(result.offsetTop-demo.offsetTop)));
@@ -136,6 +157,7 @@ function draw(now){
   mouse=mouse.map((v,i)=>v+(pointer[i]-v)*.15);
  }
  if(!stopped||last!==page||dirty){
+  if(page<.5)messages();
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform1f(uniforms.time,time);
   gl.uniform1f(uniforms.page,page);
@@ -147,7 +169,7 @@ function draw(now){
   document.body.classList.add('loaded');
   if(page!==last){
    const exit=Math.max(0,Math.min(1,1.25-page*3.6));
-   document.querySelectorAll('.drift,.headline').forEach(el=>el.style.opacity=exit);
+   document.querySelectorAll('#current,.headline').forEach(el=>el.style.opacity=exit);
   }
   dirty=false;last=page
  }
