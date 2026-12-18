@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="description" content="Try a sample RowFlow conversation. See a client request turn into a structured record."><title>RowFlow — Conversational forms</title>
+<link rel="stylesheet" href="style.css"><script defer src="demo.js"></script></head>
+<body id="top">
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><symbol id="mark" viewBox="0 0 42 46"><path fill="none" stroke="#263d32" stroke-width="3" stroke-linecap="round" d="M19 44C31 26 14 21 20 10M23 30Q25 23 34 20M22 37L12 31"/><g fill="currentColor"><path d="M20 16C8 16 3 11 5 2Q20 -1 20 16"/><path d="M24 24Q23 9 41 9Q41 25 24 24"/><path d="M19 36Q1 40 1 24Q15 20 19 36"/></g><path stroke="white" stroke-width="1.6" stroke-linecap="round" d="M10 7L16 11M29 19L36 14M6 28L14 32"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<header class="wrap"><a class="brand" href="#top"><svg><use href="#mark"/></svg>RowFlow</a>
+<nav id="nav"><a href="#demo">Examples</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
+<a class="btn dark" href="https://www.ycombinator.com/companies/rowflow" rel="noreferrer">Meet the team <svg><use href="#arrow"/></svg></a>
+<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button></header>
+<main>
+<section class="showcase">
+<div class="intro">
+<h1>Turn forms into<br><span>conversations.</span></h1>
+<p>People reply by text, Slack, or email. RowFlow asks for missing details and fills in the fields for you.</p>
+<a class="btn green" href="#demo">Try a conversation <svg><use href="#arrow"/></svg></a>
+</div>
+<div class="playground" id="demo">
+<div class="demohead"><h2>Interactive example</h2><div class="examples" id="uses" role="group" aria-label="Use cases"><button aria-pressed="true">Client intake</button><button aria-pressed="false">Event RSVP</button><button aria-pressed="false">Feedback</button></div></div>
+<div class="window">
+<div class="chat"><div class="bar"><span class="avatar"><svg><use href="#mark"/></svg></span>RowFlow <button class="reset" aria-label="Restart example"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg> Restart</button></div>
+<div id="messages" aria-live="polite"><p>What can we help you with?</p><p class="reply">We’re moving offices next month.</p><p>How many people are on your team?</p></div>
+<div id="choices"><button>5 people</button><button>12 people</button><button>30 people</button></div>
+<noscript><link rel="stylesheet" href="static.css"><p class="offline">A reply of “12 people” would complete the team size field.</p></noscript></div>
+<div class="record"><div class="bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></svg><span id="title">Client intake</span><small id="count">2 of 3 fields</small></div><dl id="fields" aria-live="polite"><div><dt>Service</dt><dd>Office move</dd></div><div><dt>Timing</dt><dd>Next month</dd></div><div><dt>Team size</dt><dd>—</dd></div></dl></div>
+</div><p class="note">Choose a sample reply to see the record update. Nothing is sent.</p>
+</div></section>
+<section id="how" class="wrap method"><h2>How it works</h2><ol>
+<li><h3>Start with a form</h3><p>Bring an existing form or list the details your team needs to collect.</p></li>
+<li><h3>Ask in one thread</h3><p>If a customer mentions a move and a date in one message, RowFlow only asks for the remaining details.</p></li>
+<li><h3>Get a complete record</h3><p>Your team gets the service, timing, and team size in separate fields, ready to use.</p></li>
+</ol></section><section class="wrap faq" id="faq"><h2>Common questions</h2><div>
+<details><summary>Can I use a form I already have?</summary><p>Yes. RowFlow uses the fields in your existing form to guide the conversation and organize each reply.</p></details>
+<details><summary>Where do people reply?</summary><p>RowFlow supports text messages, Slack and chat embedded on a website.</p></details>
+<details><summary>What if someone skips a question?</summary><p>RowFlow follows up for missing details. In the client intake example, it asks for the team size after the customer describes the job.</p></details>
+<details><summary>What does my team get back?</summary><p>A structured record with the answers mapped to your fields. Try the event example to see a guest’s reply become attendance, party size and meal preference.</p></details>
+</div></section>
+</main><footer class="wrap"><a class="brand" href="#top"><svg><use href="#mark"/></svg>RowFlow</a><span class="yc">Backed by <b>Y</b> Combinator</span><span>Independent concept · Unaffiliated with RowFlow</span><a href="https://www.ycombinator.com/companies/rowflow" rel="noreferrer">RowFlow on YC ↗</a></footer>
+</body></html>
