@@ -6,7 +6,7 @@
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><symbol id="mark" viewBox="0 0 42 46"><path fill="none" stroke="#263d32" stroke-width="3" stroke-linecap="round" d="M19 44C31 26 14 21 20 10M23 30Q25 23 34 20M22 37L12 31"/><g fill="currentColor"><path d="M20 16C8 16 3 11 5 2Q20 -1 20 16"/><path d="M24 24Q23 9 41 9Q41 25 24 24"/><path d="M19 36Q1 40 1 24Q15 20 19 36"/></g><path stroke="white" stroke-width="1.6" stroke-linecap="round" d="M10 7L16 11M29 19L36 14M6 28L14 32"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <div class="surface" aria-hidden="true"><canvas id="river"></canvas></div>
 <header><a class="brand" href="#top"><svg><use href="#mark"/></svg>RowFlow</a>
-<nav><button id="about">How it works</button><a class="cta" href="#demo">Try a reply <svg><use href="#arrow"/></svg></a></nav></header>
+<nav><a id="about" href="#demo">How it works</a><a class="cta" href="#reply">Try a reply <svg><use href="#arrow"/></svg></a></nav></header>
 <main>
 <section class="opening" aria-labelledby="title">
 <div class="headline"><h1 id="title">Let the information<br><em>flow.</em></h1>
@@ -15,17 +15,27 @@
 </section>
 <section id="demo" aria-label="Conversation demo">
 <div class="prompt">
-<div class="options" role="group" aria-label="Example"><button aria-pressed="true">Client intake</button><button aria-pressed="false">RSVP</button><button aria-pressed="false">Feedback</button></div>
-<button id="swap" aria-label="Switch sample message" title="Switch sample message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11a8 8 0 0 1 14-4l2 3m0-5v5h-5M20 13A8 8 0 0 1 6 17l-2-3m0 5v-5h5"/></svg></button><p id="message">“We’re moving offices next month.”</p>
-<div id="preview" aria-label="Fields found in this message"></div>
+<div class="selector"><div class="options" role="group" aria-label="Example"><button aria-pressed="true">Client intake</button><button aria-pressed="false">RSVP</button><button aria-pressed="false">Feedback</button></div>
+<button id="swap" aria-label="Switch sample message" title="Switch sample message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11a8 8 0 0 1 14-4l2 3m0-5v5h-5M20 13A8 8 0 0 1 6 17l-2-3m0 5v-5h5"/></svg></button></div><p id="message">“We’re moving offices next month.”</p>
+<svg class="fork" viewBox="0 0 300 60" aria-hidden="true">
+<path id="stemLeft" d="M150 3 C150 36 42 11 42 54"/><path id="stemRight" d="M150 3 C150 36 258 11 258 54"/>
+<use href="#stemLeft"/><use href="#stemRight"/>
+</svg>
+<div id="preview" aria-label="Fields found in this message" aria-live="polite"><div><span>Service</span>Office move</div><div><span>Timing</span>Next month</div></div>
+<a class="continue" href="#reply">One detail left <svg><use href="#arrow"/></svg></a>
+</div></section>
+<section id="reply" aria-labelledby="question">
+<div class="ask">
+<div class="source"><a id="original" href="#demo">We’re moving offices next month.</a></div>
 <h2 id="question">How many people are on your team?</h2>
-<div id="choices"><button>5 people</button><button>12 people</button><button>30 people</button></div>
+<div id="choices" role="group" aria-labelledby="question"><button>5 people</button><button>12 people</button><button>30 people</button></div>
 <small>Choose a sample reply. Nothing is sent.</small>
 <noscript><link rel="stylesheet" href="static.css">For example, a reply of “12 people” completes the team size field.</noscript>
 </div></section>
 <section id="result" aria-label="Structured example">
 <div class="sheet">
-<h2 id="outcome">Two fields from one message.</h2>
+<svg class="fallback-logo" aria-hidden="true"><use href="#mark"/></svg>
+<h2 id="outcome">One detail left.</h2>
 <p id="caption">RowFlow asks for the missing detail.</p>
 <dl aria-live="polite"><div><dt>Service</dt><dd>Office move</dd></div><div><dt>Timing</dt><dd>Next month</dd></div><div><dt>Team size</dt><dd>Awaiting reply</dd></div></dl>
 <div id="export"><button id="change" hidden>Edit reply</button><button id="download">Download sample CSV ↓</button></div>
@@ -34,9 +44,6 @@
 <footer><a href="#top">Back to start ↑</a><span>Independent concept · Unaffiliated with RowFlow</span></footer>
 </section>
 </main>
-<aside><button id="pause" aria-label="Pause motion"><svg viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke="currentColor" stroke-width="2.6"/></svg></button><span id="num">01 &nbsp; / &nbsp; 03</span></aside>
-<dialog aria-labelledby="how"><button id="close" aria-label="Close">×</button><h2 id="how">How it works</h2>
-<p>Start with the fields you want to collect. A customer can answer several questions with one message.</p>
-<p>RowFlow matches their words to your fields and asks for what’s missing. Your team gets a complete row of answers.</p>
-<a href="#demo" class="cta">Try a reply ↓</a></dialog>
+<aside><button id="pause" aria-label="Pause motion"><svg viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke="currentColor" stroke-width="2.6"/></svg></button><span id="num">01 &nbsp; / &nbsp; 04</span></aside>
+<div class="travel" aria-hidden="true"><strong></strong><span></span><span></span><span></span></div>
 </body></html>
